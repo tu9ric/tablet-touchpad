@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Direct authenticated RFCOMM transport using the BlueZ Profile API."""
+from pairing import read_code
 import dbus, dbus.service, dbus.mainloop.glib
 from gi.repository import GLib
 import socket,threading,hmac,json,subprocess,argparse,pathlib
@@ -59,7 +60,7 @@ class Profile(dbus.service.Object):
             except OSError: pass
 
 parser=argparse.ArgumentParser();parser.add_argument('--code-file',default=str(pathlib.Path.home()/'.config/tablet-touchpad/code'));args=parser.parse_args()
-code=pathlib.Path(args.code_file).read_bytes().strip()
+code=read_code(args.code_file).encode("ascii")
 dbus.mainloop.glib.DBusGMainLoop(set_as_default=True)
 bus=dbus.SystemBus()
 profile=Profile(bus,PATH)

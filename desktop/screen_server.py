@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Authenticated USB H.264 mirror / extended monitor for Hyprland."""
+from pairing import read_code
 import argparse,pathlib,socket,socketserver,subprocess,json,threading,struct,re,signal,time,os
 from desktop_session import environment
 NAME='TABLETPAD'
@@ -120,7 +121,7 @@ class Server(socketserver.ThreadingTCPServer):allow_reuse_address=True;daemon_th
 if __name__=='__main__':
  p=argparse.ArgumentParser();p.add_argument('--code-file',default=str(pathlib.Path.home()/'.config/tablet-touchpad/code'));args=p.parse_args()
  with Server(('127.0.0.1',47323),Handler) as server:
-  server.code=pathlib.Path(args.code_file).read_text().strip();print('USB video listening on localhost:47323',flush=True)
+  server.code=read_code(args.code_file);print('USB video listening on localhost:47323',flush=True)
   threading.Thread(target=watch_layout,daemon=True).start()
   def terminate(signum,frame):raise KeyboardInterrupt()
   signal.signal(signal.SIGTERM,terminate)

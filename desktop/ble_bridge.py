@@ -1,11 +1,12 @@
 #!/usr/bin/env python3
 """Low-latency BLE GATT input, paired with the tablet's high-priority LE link."""
+from pairing import read_code
 import argparse,pathlib,socket,hmac,json,subprocess
 import dbus,dbus.service,dbus.mainloop.glib
 from gi.repository import GLib
 BASE='/org/tabletpad/ble';SERVICE='d5dfe6c0-6a4b-4a56-9cb1-4ad339793c78';RX='d5dfe6c0-6a4b-4a56-9cb1-4ad339793c79';TX='d5dfe6c0-6a4b-4a56-9cb1-4ad339793c7a'
 PROPS='org.freedesktop.DBus.Properties';CHAR='org.bluez.GattCharacteristic1';SERV='org.bluez.GattService1'
-parser=argparse.ArgumentParser();parser.add_argument('--code-file',default=str(pathlib.Path.home()/'.config/tablet-touchpad/code'));args=parser.parse_args();code=pathlib.Path(args.code_file).read_bytes().strip()
+parser=argparse.ArgumentParser();parser.add_argument('--code-file',default=str(pathlib.Path.home()/'.config/tablet-touchpad/code'));args=parser.parse_args();code=read_code(args.code_file).encode("ascii")
 from deck_backend import Endpoint
 sessions={}
 notification_size=20
