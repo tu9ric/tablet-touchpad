@@ -1,0 +1,11 @@
+build/
+desktop/workspace-capture
+*.keystore
+*.apk
+
+.env
+*.pem
+*.key
+__pycache__/
+*.pyc
+*.sqlite3*

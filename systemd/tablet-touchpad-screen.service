@@ -1,0 +1,10 @@
+[Unit]
+Description=Tablet Touchpad USB screen and virtual monitor
+After=tablet-touchpad.service
+Requires=tablet-touchpad.service
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/share/tablet-touchpad/screen_server.py
+Restart=on-failure
+RestartSec=5
+[Install]
+WantedBy=default.target

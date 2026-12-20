@@ -1,0 +1,10 @@
+[Unit]
+Description=Tablet Touchpad BLE low-latency transport
+After=tablet-touchpad.service
+Requires=tablet-touchpad.service
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/share/tablet-touchpad/ble_bridge.py
+Restart=always
+RestartSec=5
+[Install]
+WantedBy=default.target

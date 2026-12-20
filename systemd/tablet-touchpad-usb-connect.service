@@ -1,0 +1,12 @@
+[Unit]
+Description=Restore Tablet Touchpad ADB tunnel on USB reconnect
+After=tablet-touchpad-usb.service
+Requires=tablet-touchpad-usb.service
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/share/tablet-touchpad/usb_connect.py
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=default.target

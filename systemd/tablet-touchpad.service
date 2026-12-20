@@ -1,0 +1,12 @@
+[Unit]
+Description=Tablet Touchpad receiver
+After=graphical-session.target
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/share/tablet-touchpad/receiver.py --code-file %h/.config/tablet-touchpad/code
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=default.target

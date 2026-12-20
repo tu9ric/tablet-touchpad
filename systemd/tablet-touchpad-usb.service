@@ -1,0 +1,14 @@
+[Unit]
+Description=Tablet Touchpad USB bridge
+After=tablet-touchpad.service
+Requires=tablet-touchpad.service
+Wants=tablet-touchpad-usb-connect.service
+
+[Service]
+ExecStart=/usr/bin/python3 %h/.local/share/tablet-touchpad/usb_bridge.py --bind 0.0.0.0 --code-file %h/.config/tablet-touchpad/code
+Restart=on-failure
+RestartSec=5
+UMask=0077
+
+[Install]
+WantedBy=default.target
